@@ -95,3 +95,7 @@ published_at,weekday,hour,minute,location_id,location,facility,count,capacity,pc
 2026-12-02T11:54:47.05,2,11,54,9728,Boxing Gym,Facility Operations,1,16,6.2,False,2026-12-02T18:05:27+00:00
 2026-12-02T11:54:47.453,2,11,54,9727,Functional Fitness,Facility Operations,1,10,10.0,False,2026-12-02T18:05:27+00:00
 2026-12-02T11:54:47.877,2,11,54,9731,Outdoor Fitness,Facility Operations,5,45,11.1,False,2026-12-02T18:05:27+00:00
+2026-12-02T12:06:19.03,2,12,6,9712,Cardio Gallery,Facility Operations,18,89,20.2,False,2026-12-02T18:15:33+00:00
+2026-12-02T12:06:19.933,2,12,6,10596,Strength Training,Facility Operations,32,90,35.6,False,2026-12-02T18:15:33+00:00
+2026-12-02T12:06:20.83,2,12,6,11558,Jungle Annex,Facility Operations,16,36,44.4,False,2026-12-02T18:15:33+00:00
+2026-12-02T12:06:21.73,2,12,6,9721,Indoor Track,Facility Operations,8,50,16.0,False,2026-12-02T18:15:33+00:00
