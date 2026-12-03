@@ -119,3 +119,7 @@ published_at,weekday,hour,minute,location_id,location,facility,count,capacity,pc
 2026-12-03T11:04:47.617,3,11,4,9728,Boxing Gym,Facility Operations,2,16,12.5,False,2026-12-03T17:06:06+00:00
 2026-12-03T11:04:48.307,3,11,4,9727,Functional Fitness,Facility Operations,1,10,10.0,False,2026-12-03T17:06:06+00:00
 2026-12-03T10:18:02.887,3,10,18,9731,Outdoor Fitness,Facility Operations,5,45,11.1,False,2026-12-03T17:06:06+00:00
+2026-12-03T11:07:37.403,3,11,7,9722,North Courts,Facility Operations,1,40,2.5,False,2026-12-03T17:21:32+00:00
+2026-12-03T11:07:38.183,3,11,7,9717,Weight Room,Facility Operations,19,55,34.5,False,2026-12-03T17:21:32+00:00
+2026-12-03T11:07:38.95,3,11,7,9728,Boxing Gym,Facility Operations,4,16,25.0,False,2026-12-03T17:21:32+00:00
+2026-12-03T11:07:39.763,3,11,7,9727,Functional Fitness,Facility Operations,1,10,10.0,False,2026-12-03T17:21:32+00:00
