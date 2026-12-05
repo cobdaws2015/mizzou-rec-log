@@ -1,7 +1,7 @@
 {
  "coverage": {
-  "days_observed": 79,
-  "days_spanned": 89,
+  "days_observed": 80,
+  "days_spanned": 90,
   "explained_days": {
    "2026-09-19": "home game vs Troy",
    "2026-10-03": "home game vs Florida",
@@ -82,7 +82,7 @@
   ],
   "window_starts": "2026-09-07"
  },
- "days_observed": 80,
+ "days_observed": 81,
  "featured": [
   "Strength Training",
   "Weight Room",
@@ -90,8 +90,8 @@
   "Cardio Gallery"
  ],
  "first_day": "2026-03-16",
- "generated_at": "2026-12-04T22:14:27+00:00",
- "last_day": "2026-12-04",
+ "generated_at": "2026-12-05T17:28:36+00:00",
+ "last_day": "2026-12-05",
  "locations": {
   "50m Pool": {
    "capacity": 45,
@@ -354,7 +354,7 @@
     "Sat": {
      "11": {
       "count": 0,
-      "n": 3,
+      "n": 4,
       "pct": 0
      },
      "12": {
@@ -1440,7 +1440,7 @@
     "Sat": {
      "11": {
       "count": 11,
-      "n": 2,
+      "n": 3,
       "pct": 12
      },
      "12": {
@@ -1822,12 +1822,12 @@
       "start": 6
      },
      {
-      "day": "Sun",
-      "end": 14,
-      "max_pct": 14,
-      "min_pct": 8,
+      "day": "Sat",
+      "end": 13,
+      "max_pct": 12,
+      "min_pct": 6,
       "n": 6,
-      "start": 12
+      "start": 11
      }
     ],
     "worst": [
@@ -2018,7 +2018,7 @@
     "Sat": {
      "11": {
       "count": 0,
-      "n": 2,
+      "n": 3,
       "pct": 0
      },
      "12": {
@@ -2650,7 +2650,7 @@
     "Sat": {
      "11": {
       "count": 0,
-      "n": 3,
+      "n": 4,
       "pct": 0
      },
      "12": {
@@ -3207,9 +3207,9 @@
     },
     "Sat": {
      "11": {
-      "count": 7,
-      "n": 2,
-      "pct": 14
+      "count": 10,
+      "n": 3,
+      "pct": 20
      },
      "12": {
       "count": 4,
@@ -3780,9 +3780,9 @@
     },
     "Sat": {
      "11": {
-      "count": 5,
-      "n": 2,
-      "pct": 14
+      "count": 7,
+      "n": 3,
+      "pct": 19
      },
      "12": {
       "count": 6,
@@ -4163,12 +4163,12 @@
       "start": 6
      },
      {
-      "day": "Fri",
-      "end": 11,
-      "max_pct": 22,
-      "min_pct": 21,
-      "n": 11,
-      "start": 9
+      "day": "Sat",
+      "end": 13,
+      "max_pct": 19,
+      "min_pct": 17,
+      "n": 6,
+      "start": 11
      }
     ],
     "worst": [
@@ -4358,9 +4358,9 @@
     },
     "Sat": {
      "11": {
-      "count": 11,
-      "n": 1,
-      "pct": 28
+      "count": 8,
+      "n": 2,
+      "pct": 21
      },
      "12": {
       "count": 11,
@@ -4881,9 +4881,9 @@
     },
     "Sat": {
      "11": {
-      "count": 4,
-      "n": 3,
-      "pct": 9
+      "count": 3,
+      "n": 4,
+      "pct": 7
      },
      "12": {
       "count": 2,
@@ -5414,9 +5414,9 @@
     },
     "Sat": {
      "11": {
-      "count": 0,
-      "n": 1,
-      "pct": 0
+      "count": 1,
+      "n": 2,
+      "pct": 2
      },
      "12": {
       "count": 0,
@@ -5952,9 +5952,9 @@
     },
     "Sat": {
      "11": {
-      "count": 12,
-      "n": 2,
-      "pct": 14
+      "count": 15,
+      "n": 3,
+      "pct": 17
      },
      "12": {
       "count": 10,
@@ -6327,20 +6327,20 @@
       "start": 6
      },
      {
+      "day": "Sat",
+      "end": 13,
+      "max_pct": 17,
+      "min_pct": 11,
+      "n": 6,
+      "start": 11
+     },
+     {
       "day": "Sun",
       "end": 14,
       "max_pct": 19,
       "min_pct": 9,
       "n": 6,
       "start": 12
-     },
-     {
-      "day": "Mon",
-      "end": 8,
-      "max_pct": 22,
-      "min_pct": 10,
-      "n": 6,
-      "start": 6
      }
     ],
     "worst": [
@@ -6530,9 +6530,9 @@
     },
     "Sat": {
      "11": {
-      "count": 5,
-      "n": 3,
-      "pct": 9
+      "count": 10,
+      "n": 4,
+      "pct": 17
      },
      "12": {
       "count": 10,
@@ -6949,8 +6949,8 @@
      "n": 72
     },
     "Sat": {
-     "factor": 0.38,
-     "n": 18
+     "factor": 0.4,
+     "n": 19
     },
     "Sun": {
      "factor": 0.47,
@@ -7045,7 +7045,7 @@
    },
    "weekend_hours": {
     "11": {
-     "n": 4,
+     "n": 5,
      "pct": 12
     },
     "12": {
@@ -7107,7 +7107,7 @@
     },
     "Sat": {
      "factor": 0.31,
-     "n": 18
+     "n": 19
     },
     "Sun": {
      "factor": 0.39,
@@ -7202,8 +7202,8 @@
    },
    "weekend_hours": {
     "11": {
-     "n": 4,
-     "pct": 14
+     "n": 5,
+     "pct": 19
     },
     "12": {
      "n": 6,
@@ -7263,8 +7263,8 @@
      "n": 72
     },
     "Sat": {
-     "factor": 0.36,
-     "n": 18
+     "factor": 0.37,
+     "n": 19
     },
     "Sun": {
      "factor": 0.38,
@@ -7359,8 +7359,8 @@
    },
    "weekend_hours": {
     "11": {
-     "n": 4,
-     "pct": 14
+     "n": 5,
+     "pct": 17
     },
     "12": {
      "n": 6,
@@ -7420,8 +7420,8 @@
      "n": 59
     },
     "Sat": {
-     "factor": 0.35,
-     "n": 17
+     "factor": 0.4,
+     "n": 18
     },
     "Sun": {
      "factor": 0.48,
@@ -7516,8 +7516,8 @@
    },
    "weekend_hours": {
     "11": {
-     "n": 5,
-     "pct": 9
+     "n": 6,
+     "pct": 15
     },
     "12": {
      "n": 4,
@@ -7558,5 +7558,5 @@
    }
   }
  },
- "samples": 4020
+ "samples": 4031
 }
