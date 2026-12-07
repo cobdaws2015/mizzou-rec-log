@@ -198,3 +198,7 @@ published_at,weekday,hour,minute,location_id,location,facility,count,capacity,pc
 2026-12-07T09:20:01.513,0,9,20,11558,Jungle Annex,Facility Operations,3,36,8.3,False,2026-12-07T15:27:15+00:00
 2026-12-07T09:20:03.03,0,9,20,9721,Indoor Track,Facility Operations,5,50,10.0,False,2026-12-07T15:27:15+00:00
 2026-12-07T09:20:05.78,0,9,20,10220,Brewer Courts,Facility Operations,0,50,0.0,False,2026-12-07T15:27:15+00:00
+2026-12-07T13:07:46.747,0,13,7,9712,Cardio Gallery,Facility Operations,13,89,14.6,False,2026-12-07T19:10:47+00:00
+2026-12-07T13:07:48.027,0,13,7,10596,Strength Training,Facility Operations,42,90,46.7,False,2026-12-07T19:10:47+00:00
+2026-12-07T13:07:48.683,0,13,7,11558,Jungle Annex,Facility Operations,23,36,63.9,False,2026-12-07T19:10:47+00:00
+2026-12-07T13:07:49.34,0,13,7,9721,Indoor Track,Facility Operations,9,50,18.0,False,2026-12-07T19:10:47+00:00
