@@ -20,12 +20,13 @@ export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 # The repo is wherever this script lives, so nothing here names one machine.
 REPO="$(cd "$(dirname "$0")" && pwd)"
-# System python3 is 3.9 against LibreSSL 2.8.3 and the Rec's endpoint refuses
-# its TLS handshake. 3.11 is built against OpenSSL 3. Override with PY=...
-PY="${PY:-$HOME/.local/bin/python3.11}"
-# The sample itself comes from the Rust build of collect.py (rust/), which has
-# its own TLS and so does not care about any of the above. PY is still needed
-# for sync.sh's merge_data.py and summarize.py. Build: cd rust && cargo build --release
+# The sample comes from the Rust build of collect.py (rust/), which has its own
+# TLS. Build: cd rust && cargo build --release
+# PY only runs sync.sh's merge_data.py and summarize.py, which make no network
+# calls, so macOS system Python 3.9 is enough (tested 2026-12-08). Override
+# with PY=... if the fallback below should be able to fetch: system Python's
+# LibreSSL 2.8.3 fails the Rec endpoint's TLS handshake, OpenSSL 3 does not.
+PY="${PY:-/usr/bin/python3}"
 REC="${REC:-$REPO/rust/target/release/rec-collect}"
 LOG="$HOME/Library/Logs/mizzou-rec-collect.log"
 
@@ -41,10 +42,12 @@ git fetch --quiet origin main && git merge --ff-only --quiet origin/main 2>/dev/
 
 # Fall back to the Python collector, loudly, if the binary is missing (a fresh
 # clone, or target/ cleaned). Both write identical rows, see rust/tests/parity.sh.
+# With the default PY the fallback's fetch fails on TLS and logs "fetch failed",
+# so the fix is to build the binary.
 if [ -x "$REC" ]; then
   "$REC" --data data >> "$LOG" 2>&1
 else
-  log "WARN: no rec-collect at $REC, using collect.py"
+  log "WARN: no rec-collect at $REC, using collect.py (build it: cd rust && cargo build --release)"
   "$PY" collect.py >> "$LOG" 2>&1
 fi
 

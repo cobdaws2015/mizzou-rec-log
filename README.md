@@ -55,3 +55,7 @@ public, and no authentication is involved in reading them.
 Runs on stdlib Python only, no dependencies, but it needs a Python built
 against OpenSSL 3 (3.11 or newer). macOS system Python 3.9 ships with an old
 LibreSSL that the endpoint's TLS refuses.
+
+The Mac collector (`run-local.sh`) sidesteps that: it samples with
+`rust/` (`rec-collect`, a byte-identical port of `collect.py` with its own TLS)
+and only needs system Python for `sync.sh`. See `rust/README.md`.
