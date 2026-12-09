@@ -245,3 +245,7 @@ published_at,weekday,hour,minute,location_id,location,facility,count,capacity,pc
 2026-12-08T13:55:33.773,1,13,55,11558,Jungle Annex,Facility Operations,15,36,41.7,False,2026-12-08T19:57:34+00:00
 2026-12-08T13:55:34.567,1,13,55,9721,Indoor Track,Facility Operations,23,50,46.0,False,2026-12-08T19:57:34+00:00
 2026-12-09T07:52:12.17,2,7,52,10164,Dive Well,Aquatics,2,20,10.0,False,2026-12-09T14:23:19+00:00
+2026-12-09T10:15:42.967,2,10,15,9712,Cardio Gallery,Facility Operations,30,89,33.7,False,2026-12-09T16:36:07+00:00
+2026-12-09T10:15:44.59,2,10,15,10596,Strength Training,Facility Operations,33,90,36.7,False,2026-12-09T16:36:07+00:00
+2026-12-09T10:15:45.263,2,10,15,11558,Jungle Annex,Facility Operations,11,36,30.6,False,2026-12-09T16:36:07+00:00
+2026-12-09T10:15:45.92,2,10,15,9721,Indoor Track,Facility Operations,18,50,36.0,False,2026-12-09T16:36:07+00:00
