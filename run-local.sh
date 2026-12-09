@@ -23,6 +23,10 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 # System python3 is 3.9 against LibreSSL 2.8.3 and the Rec's endpoint refuses
 # its TLS handshake. 3.11 is built against OpenSSL 3. Override with PY=...
 PY="${PY:-$HOME/.local/bin/python3.11}"
+# The sample itself comes from the Rust build of collect.py (rust/), which has
+# its own TLS and so does not care about any of the above. PY is still needed
+# for sync.sh's merge_data.py and summarize.py. Build: cd rust && cargo build --release
+REC="${REC:-$REPO/rust/target/release/rec-collect}"
 LOG="$HOME/Library/Logs/mizzou-rec-collect.log"
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
@@ -35,7 +39,14 @@ cd "$REPO" || { log "FAILED: no repo at $REPO"; exit 1; }
 git fetch --quiet origin main && git merge --ff-only --quiet origin/main 2>/dev/null \
   || log "WARN: could not fast-forward, sync.sh will reconcile"
 
-"$PY" collect.py >> "$LOG" 2>&1
+# Fall back to the Python collector, loudly, if the binary is missing (a fresh
+# clone, or target/ cleaned). Both write identical rows, see rust/tests/parity.sh.
+if [ -x "$REC" ]; then
+  "$REC" --data data >> "$LOG" 2>&1
+else
+  log "WARN: no rec-collect at $REC, using collect.py"
+  "$PY" collect.py >> "$LOG" 2>&1
+fi
 
 # Ask git what actually changed rather than trusting the script's own report.
 # Also go ahead if an earlier tick committed rows it could not push.
