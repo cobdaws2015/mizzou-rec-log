@@ -20,6 +20,11 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 [ -x "$BIN" ] || { echo "build first: cargo build --release" >&2; exit 1; }
+# The reference must be Python 3.11+. On 3.9/3.10, fromisoformat rejects the
+# Rec's 1- and 2-digit fractions (".3", ".12"), so collect.py itself silently
+# skips those rows and every run would "fail" on Python, not on Rust.
+"$PY" -c 'import sys; sys.exit(sys.version_info < (3, 11))' \
+  || { echo "parity.sh needs Python 3.11+ as the reference, got $("$PY" --version 2>&1) at $PY" >&2; exit 2; }
 "$PY" "$HERE/make_edge_fixture.py" >/dev/null
 
 run_py() {  # data_dir fixture
