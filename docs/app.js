@@ -217,7 +217,7 @@
     var gameDays = Object.keys(games).sort();
     if (gameDays.length) {
       body.appendChild(el("p", null,
-        "The Rec closes for home football games, so these days have no data at all:"));
+        "These days have no data at all. The Rec closes for home football games and some breaks:"));
       var ul = el("ul");
       gameDays.forEach(function (d) {
         ul.appendChild(el("li", null, fmtDate(d) + " (" + games[d].replace(/^home game vs /, "home game against ") + ")"));
@@ -239,6 +239,9 @@
       "and evenings are patchy. So some hours have many readings and others have one. " +
       "A cell needs at least " + minN + " readings before it is shown at full strength, " +
       "and the best and worst times above only use cells that clear that bar."));
+    body.appendChild(el("p", null,
+      "Only regular semester days count toward this picture. Finals, breaks and holidays are left out, " +
+      "because the Rec runs differently then."));
     body.appendChild(el("p", null,
       "Percent full uses the Rec's own capacity for each room. Closed rooms are left out rather than counted as empty. " +
       "Last rebuilt " + new Date(summary.generated_at).toLocaleString("en-US",

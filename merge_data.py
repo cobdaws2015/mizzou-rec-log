@@ -9,7 +9,8 @@ so the right merge is simply "every row either side has, once". This script
 does that merge itself, so git never has to.
 
 Usage: merge_data.py SAVED_DIR [SAVED_DIR ...]
-Each SAVED_DIR holds copies of YYYY-MM.csv files and optionally last_seen.json.
+Each SAVED_DIR holds copies of YYYY-MM.csv files and optionally last_seen.json
+and hours.json.
 The current data/ (normally the remote's version) is kept as-is in its order;
 rows only the saved copies have are appended after it.
 """
@@ -83,6 +84,21 @@ def merge_state(sources: list[Path]) -> None:
     STATE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
 
 
+def merge_hours(sources: list[Path]) -> None:
+    """hours.json is one page read, not rows: the most recent read wins whole."""
+    target = DATA / "hours.json"
+    best = target.read_text() if target.exists() else None
+    for src in sources:
+        try:
+            text = src.read_text()
+            if best is None or json.loads(text)["checked_at"] > json.loads(best)["checked_at"]:
+                best = text
+        except (OSError, ValueError, KeyError):
+            continue
+    if best is not None:
+        target.write_text(best)
+
+
 def main(argv: list[str]) -> int:
     dirs = [Path(a) for a in argv]
     if not dirs:
@@ -94,6 +110,7 @@ def main(argv: list[str]) -> int:
     for month in months:
         added += merge_csv(month, [d / month for d in dirs if (d / month).exists()])
     merge_state([d / STATE.name for d in dirs if (d / STATE.name).exists()])
+    merge_hours([d / "hours.json" for d in dirs if (d / "hours.json").exists()])
     print(f"merged {added} row(s) the current data/ did not have")
     return 0
 

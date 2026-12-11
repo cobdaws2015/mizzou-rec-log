@@ -27,8 +27,12 @@ jobs:
         id: sample
         run: python3 collect.py
 
+      - name: Read the posted hours
+        id: hours
+        run: python3 fetch_hours.py
+
       - name: Commit and push
-        if: steps.sample.outputs.changed == 'true'
+        if: steps.sample.outputs.changed == 'true' || steps.hours.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -43,7 +43,7 @@ for attempt in 1 2 3 4 5; do
   fi
 
   SAVE="$(mktemp -d)"
-  cp data/*.csv data/last_seen.json "$SAVE"/ 2>/dev/null
+  cp data/*.csv data/last_seen.json data/hours.json "$SAVE"/ 2>/dev/null
 
   # Move the branch to the remote tip and take the remote's data/. --mixed
   # leaves every non-data file in the working tree untouched, so uncommitted

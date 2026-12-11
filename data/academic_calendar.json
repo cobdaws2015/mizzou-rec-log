@@ -1,0 +1,18 @@
+{
+  "_why": "Days that are not a normal semester day, so finals, breaks and holidays stay out of the regular busy-hour medians. Any date not listed is treated as a regular term day.",
+  "_source": "https://registrar.missouri.edu/academic-calendar/ (2026-2027 Academic Calendar and the Spring 2027 dates and deadlines document)",
+  "_notes": "Edit by hand about once a year. Finals start the day after classwork ends, so they include the weekend before exams and the spring reading day. Recesses that begin 'at close of day' start here on the next day. Summer 2026 is only marked from June 1, to cover the July test readings.",
+  "_updated": "2026-12-10",
+  "covers_through": "2027-07-30",
+  "periods": [
+    { "kind": "break",   "name": "Summer 2026",         "start": "2026-06-01", "end": "2026-08-23" },
+    { "kind": "holiday", "name": "Labor Day",           "start": "2026-09-07", "end": "2026-09-07" },
+    { "kind": "holiday", "name": "Veterans Day",        "start": "2026-11-11", "end": "2026-11-11" },
+    { "kind": "break",   "name": "Thanksgiving recess", "start": "2026-11-22", "end": "2026-11-29" },
+    { "kind": "finals",  "name": "Fall finals",         "start": "2026-12-12", "end": "2026-12-18" },
+    { "kind": "break",   "name": "Winter break",        "start": "2026-12-19", "end": "2027-01-18" },
+    { "kind": "break",   "name": "Spring break",        "start": "2027-03-28", "end": "2027-04-04" },
+    { "kind": "finals",  "name": "Spring finals",       "start": "2027-05-07", "end": "2027-05-14" },
+    { "kind": "break",   "name": "Summer 2027",         "start": "2027-05-15", "end": "2027-07-30" }
+  ]
+}

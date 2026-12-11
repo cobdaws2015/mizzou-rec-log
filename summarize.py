@@ -35,6 +35,11 @@ FEATURED = ["Strength Training", "Weight Room", "Jungle Annex", "Cardio Gallery"
 # and it is the line the docs/ page fades cells at, so it lives here, once.
 MIN_N = 3
 
+# What kind of day a row came from. Only term days feed the regular medians;
+# finals and breaks get their own pooled shapes, and one-off holidays go in
+# neither, being too few to describe anything.
+TERM, FINALS, BREAK = "term", "finals", "break"
+
 # How many best and worst windows to name per room, and how long one may run.
 WINDOWS = 3
 WINDOW_MAX_HOURS = 3
@@ -60,6 +65,36 @@ def read_rows() -> list[dict]:
                     continue
                 rows.append(r)
     return rows
+
+
+def read_periods() -> list[dict]:
+    """Finals, breaks and holidays from the academic calendar, oldest first."""
+    path = DATA / "academic_calendar.json"
+    if not path.exists():
+        return []
+    return sorted(json.loads(path.read_text())["periods"], key=lambda p: p["start"])
+
+
+def period_on(day: str, periods: list[dict]) -> dict | None:
+    """The calendar period an ISO date falls in, or None on a regular term day."""
+    return next((p for p in periods if p["start"] <= day <= p["end"]), None)
+
+
+def split_rows(rows: list[dict], periods: list[dict]) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        period = period_on(r["published_at"][:10], periods)
+        out[period["kind"] if period else TERM].append(r)
+    return out
+
+
+def read_posted_closures() -> dict[str, str]:
+    """Dates the Rec's hours page listed as closed, kept by fetch_hours.py."""
+    path = DATA / "hours.json"
+    if not path.exists():
+        return {}
+    dates = json.loads(path.read_text()).get("dates", {})
+    return {d: "posted closure" for d, h in dates.items() if h.get("closed")}
 
 
 def parse_ts(raw: str) -> datetime | None:
@@ -101,7 +136,10 @@ def read_timestamps() -> list[datetime]:
 # per-day factor spends the same samples on 17 buckets plus 7 scalars instead,
 # which is answerable today. Weekends keep their own shape because the Rec opens
 # late and the curve is a different animal, not a scaled weekday.
-def build_profiles(rows: list[dict]) -> dict:
+#
+# by_day=False leaves the per-day factors out. Finals week has one of each
+# weekday, so a factor there would only describe that single day.
+def build_profiles(rows: list[dict], by_day: bool = True) -> dict:
     out: dict[str, dict] = {}
     for loc in FEATURED:
         mine = [r for r in rows if r["location"] == loc]
@@ -123,7 +161,7 @@ def build_profiles(rows: list[dict]) -> dict:
         staffed = [r["_pct"] for r in mine if r["_hour"] >= 7]
         base = statistics.median(staffed) if staffed else 0
         factors: dict[str, dict] = {}
-        for wd in range(7):
+        for wd in range(7) if by_day else ():
             v = [r["_pct"] for r in mine if r["_weekday"] == wd and r["_hour"] >= 7]
             if v and base:
                 factors[DAYS[wd]] = {
@@ -161,7 +199,9 @@ def read_home_games() -> dict[str, str]:
     }
 
 
-def find_coverage(stamps: list[datetime], home_games: dict[str, str] | None = None) -> dict:
+def find_coverage(stamps: list[datetime], home_games: dict[str, str] | None = None,
+                  periods: list[dict] | None = None,
+                  closures: dict[str, str] | None = None) -> dict:
     """Describe the holes in the record so nothing downstream averages over one.
 
     A closed Rec does not announce itself. The counters simply stop publishing,
@@ -203,6 +243,10 @@ def find_coverage(stamps: list[datetime], home_games: dict[str, str] | None = No
             missing.append(iso)
             if iso in home_games:
                 explained[iso] = f"home game vs {home_games[iso]}"
+            elif iso in (closures or {}):
+                explained[iso] = closures[iso]
+            elif period := period_on(iso, periods or []):
+                explained[iso] = period["name"]
 
     # No threshold on purpose. Weekends and overnights make any fixed cutoff
     # either noisy or blind, so hand over the biggest few and let a human look.
@@ -283,12 +327,15 @@ def find_windows(grid: dict[str, dict[str, dict]]) -> dict:
     return {"best": best, "worst": worst}
 
 
-def build(rows: list[dict], coverage: dict | None = None) -> dict:
+def build(rows: list[dict], coverage: dict | None = None,
+          periods: list[dict] | None = None) -> dict:
+    every = rows
+    split = split_rows(every, periods or [])
+    rows = split[TERM]
     buckets: dict[str, dict[tuple[int, int], list[dict]]] = defaultdict(
         lambda: defaultdict(list)
     )
     capacity: dict[str, int] = {}
-    dates: set[str] = set()
 
     for r in rows:
         loc = r["location"]
@@ -297,7 +344,7 @@ def build(rows: list[dict], coverage: dict | None = None) -> dict:
             capacity[loc] = int(r["capacity"])
         except (ValueError, KeyError):
             pass
-        dates.add(r["published_at"][:10])
+    dates = {r["published_at"][:10] for r in every}
 
     locations: dict[str, dict] = {}
     for loc, grid in buckets.items():
@@ -316,13 +363,17 @@ def build(rows: list[dict], coverage: dict | None = None) -> dict:
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "samples": len(rows),
+        "samples": len(every),
+        "term_samples": len(rows),
         "min_samples": MIN_N,
         "days_observed": len(dates),
         "first_day": min(dates) if dates else None,
         "last_day": max(dates) if dates else None,
         "coverage": coverage or {},
         "profiles": build_profiles(rows),
+        "period_profiles": {
+            kind: build_profiles(split[kind], by_day=False) for kind in (FINALS, BREAK)
+        },
         "featured": [n for n in FEATURED if n in locations],
         "locations": locations,
     }
@@ -383,8 +434,9 @@ def main() -> None:
     args = ap.parse_args()
 
     rows = read_rows()
-    coverage = find_coverage(read_timestamps(), read_home_games())
-    summary = build(rows, coverage)
+    periods = read_periods()
+    coverage = find_coverage(read_timestamps(), read_home_games(), periods, read_posted_closures())
+    summary = build(rows, coverage, periods)
     DATA.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
     print(f"summary: {summary['samples']} samples, {summary['days_observed']} days")

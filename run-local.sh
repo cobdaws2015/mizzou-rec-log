@@ -51,6 +51,10 @@ else
   "$PY" collect.py >> "$LOG" 2>&1
 fi
 
+# The Rec's posted open hours. Looks at the page every three hours at most, and
+# keeps the last good copy if it cannot be read.
+"$PY" fetch_hours.py >> "$LOG" 2>&1
+
 # Ask git what actually changed rather than trusting the script's own report.
 # Also go ahead if an earlier tick committed rows it could not push.
 if [ -z "$(git status --porcelain data/)" ] && [ -z "$(git log --oneline origin/main..HEAD)" ]; then
