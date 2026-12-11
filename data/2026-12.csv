@@ -285,3 +285,15 @@ published_at,weekday,hour,minute,location_id,location,facility,count,capacity,pc
 2026-12-11T07:29:37.25,4,7,29,9718,Climbing Wall,Facility Operations,0,8,0.0,False,2026-12-11T15:27:46+00:00
 2026-12-11T07:29:37.923,4,7,29,9728,Boxing Gym,Facility Operations,0,16,0.0,False,2026-12-11T15:27:46+00:00
 2026-12-11T07:29:38.53,4,7,29,9727,Functional Fitness,Facility Operations,1,10,10.0,False,2026-12-11T15:27:46+00:00
+2026-12-11T11:00:50.54,4,11,0,9712,Cardio Gallery,Facility Operations,10,89,11.2,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:51.263,4,11,0,10596,Strength Training,Facility Operations,41,90,45.6,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:51.93,4,11,0,11558,Jungle Annex,Facility Operations,13,36,36.1,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:52.6,4,11,0,9721,Indoor Track,Facility Operations,8,50,16.0,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:54.667,4,11,0,10220,Brewer Courts,Facility Operations,2,50,4.0,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:55.383,4,11,0,9720,South Courts,Facility Operations,0,40,0.0,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:56.07,4,11,0,9722,North Courts,Facility Operations,0,40,0.0,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:56.837,4,11,0,9717,Weight Room,Facility Operations,15,55,27.3,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:57.57,4,11,0,9718,Climbing Wall,Facility Operations,0,8,0.0,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:58.917,4,11,0,9728,Boxing Gym,Facility Operations,4,16,25.0,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:00:59.757,4,11,0,9727,Functional Fitness,Facility Operations,0,10,0.0,False,2026-12-11T17:05:47+00:00
+2026-12-11T11:01:00.553,4,11,1,9731,Outdoor Fitness,Facility Operations,5,45,11.1,False,2026-12-11T17:05:47+00:00
