@@ -1,6 +1,6 @@
 {
- "changed_at": "2026-12-11T04:55:40+00:00",
- "checked_at": "2026-12-13T23:07:24+00:00",
+ "changed_at": "2026-12-14T18:37:28+00:00",
+ "checked_at": "2026-12-14T18:37:28+00:00",
  "dates": {},
  "source": "https://mizzourec.missouri.edu/hours/",
  "unparsed": [],
@@ -14,12 +14,12 @@
    "open": "05:30"
   },
   "Sat": {
-   "close": "20:00",
-   "open": "08:00"
+   "close": "17:00",
+   "open": "09:00"
   },
   "Sun": {
-   "close": "23:00",
-   "open": "08:00"
+   "close": "17:00",
+   "open": "09:00"
   },
   "Thu": {
    "close": "23:00",
