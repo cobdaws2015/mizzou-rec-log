@@ -1,7 +1,7 @@
 {
  "coverage": {
-  "days_observed": 87,
-  "days_spanned": 100,
+  "days_observed": 88,
+  "days_spanned": 101,
   "explained_days": {
    "2026-09-19": "home game vs Troy",
    "2026-10-03": "home game vs Florida",
@@ -89,7 +89,7 @@
   ],
   "window_starts": "2026-09-07"
  },
- "days_observed": 88,
+ "days_observed": 89,
  "featured": [
   "Strength Training",
   "Weight Room",
@@ -97,8 +97,8 @@
   "Cardio Gallery"
  ],
  "first_day": "2026-03-16",
- "generated_at": "2026-12-16T01:20:41+00:00",
- "last_day": "2026-12-15",
+ "generated_at": "2026-12-16T14:00:23+00:00",
+ "last_day": "2026-12-16",
  "locations": {
   "50m Pool": {
    "capacity": 45,
@@ -7094,6 +7094,10 @@
       "n": 1,
       "pct": 8
      },
+     "7": {
+      "n": 1,
+      "pct": 10
+     },
      "8": {
       "n": 1,
       "pct": 8
@@ -7124,6 +7128,10 @@
      "6": {
       "n": 1,
       "pct": 3
+     },
+     "7": {
+      "n": 1,
+      "pct": 8
      },
      "8": {
       "n": 1,
@@ -7156,6 +7164,10 @@
       "n": 1,
       "pct": 9
      },
+     "7": {
+      "n": 1,
+      "pct": 16
+     },
      "8": {
       "n": 1,
       "pct": 9
@@ -7186,6 +7198,10 @@
      "6": {
       "n": 1,
       "pct": 13
+     },
+     "7": {
+      "n": 1,
+      "pct": 14
      },
      "8": {
       "n": 1,
@@ -7818,6 +7834,6 @@
    }
   }
  },
- "samples": 4242,
+ "samples": 4253,
  "term_samples": 4028
 }
