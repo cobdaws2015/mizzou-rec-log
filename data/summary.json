@@ -102,7 +102,7 @@
   "Cardio Gallery"
  ],
  "first_day": "2026-03-16",
- "generated_at": "2026-12-22T13:54:40+00:00",
+ "generated_at": "2026-12-22T15:05:13+00:00",
  "last_day": "2026-12-22",
  "locations": {
   "50m Pool": {
@@ -6970,8 +6970,8 @@
       "pct": 2
      },
      "8": {
-      "n": 1,
-      "pct": 2
+      "n": 2,
+      "pct": 3
      }
     },
     "weekend_hours": {
@@ -7014,8 +7014,8 @@
       "pct": 4
      },
      "8": {
-      "n": 1,
-      "pct": 6
+      "n": 2,
+      "pct": 7
      }
     },
     "weekend_hours": {
@@ -7058,8 +7058,8 @@
       "pct": 3
      },
      "8": {
-      "n": 1,
-      "pct": 4
+      "n": 2,
+      "pct": 6
      }
     },
     "weekend_hours": {
@@ -7102,8 +7102,8 @@
       "pct": 5
      },
      "8": {
-      "n": 1,
-      "pct": 0
+      "n": 2,
+      "pct": 1
      }
     },
     "weekend_hours": {
@@ -7931,6 +7931,6 @@
    }
   }
  },
- "samples": 4378,
+ "samples": 4388,
  "term_samples": 4028
 }
